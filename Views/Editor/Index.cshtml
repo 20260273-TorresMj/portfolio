@@ -1,27 +1,49 @@
-﻿@model List<Portfolio.Models.Course>
-@{ ViewData["Title"] = "Editor"; }
-<h1>Editor</h1>
-<p><a class="btn" asp-action="Course">+ Add course</a></p>
-@if (TempData["Msg"] is string m) { <div class="flash">@m</div> }
+﻿@model List<Portfolio.Models.CourseModel>
+@{ ViewData["Title"] = "Editor Dashboard"; }
 
-<table>
-<thead><tr><th>Code</th><th>Title</th><th>Semester</th><th>Year</th><th>Actions</th></tr></thead>
-<tbody>
-@foreach (var c in Model)
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+    <h1>Editor Dashboard</h1>
+    <a asp-action="Course" class="btn">+ ADD NEW COURSE</a>
+</div>
+
+@if (!Model.Any())
 {
-  <tr>
-    <td>@c.Code</td><td>@c.Title</td><td>@c.Semester</td><td>@c.YearTaken</td>
-    <td>
-      <a asp-action="Course" asp-route-id="@c.CourseId">Edit</a> ·
-      <a asp-controller="Viewer" asp-action="Course" asp-route-id="@c.CourseId">View</a> ·
-      <a asp-action="Project" asp-route-courseId="@c.CourseId">+ Project</a> ·
-      <form asp-action="CourseDelete" method="post" style="display:inline"
-            onsubmit="return confirm('Delete this course?');">
-        <input type="hidden" name="id" value="@c.CourseId" />
-        <button type="submit" class="link-danger">Delete</button>
-      </form>
-    </td>
-  </tr>
+    <div class="card" style="text-align: center; padding: 3rem;">
+        <h3>No courses found in the database.</h3>
+        <p>Click "Add New Course" to get started.</p>
+    </div>
 }
-</tbody>
-</table>
+else
+{
+    <table>
+    <thead>
+        <tr>
+            <th>Code</th>
+            <th>Title</th>
+            <th>Semester</th>
+            <th>Year</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var c in Model)
+    {
+      <tr>
+        <td style="color: var(--accent-yellow); font-weight: bold;">@c.Code</td>
+        <td>@c.Title</td>
+        <td>@c.Semester</td>
+        <td>@c.YearTaken</td>
+        <td>
+          <a asp-action="Course" asp-route-id="@c.CourseId">Edit</a> &nbsp;|&nbsp;
+          <a asp-action="Project" asp-route-courseId="@c.CourseId" style="color: var(--success);">+ Add Project</a> &nbsp;|&nbsp;
+          
+          <form asp-action="CourseDelete" method="post" style="display:inline" onsubmit="return confirm('WARNING: Deleting this course will also delete all its projects and images. Are you sure?');">
+            <input type="hidden" name="id" value="@c.CourseId" />
+            <button type="submit" class="link-danger">Delete</button>
+          </form>
+        </td>
+      </tr>
+    }
+    </tbody>
+    </table>
+}

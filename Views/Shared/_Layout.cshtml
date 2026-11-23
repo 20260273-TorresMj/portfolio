@@ -3,29 +3,37 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] — Portfolio</title>
+    <title>@ViewData["Title"] — Mark Portfolio</title>
     <link rel="stylesheet" href="~/css/site.css" />
 </head>
 <body>
     <header class="topbar">
-        <a class="brand" asp-controller="Home" asp-action="Index">📁 My Portfolio</a>
-        <nav>
-            <a asp-controller="Viewer" asp-action="Index">Viewer</a>
-            <a asp-controller="Editor" asp-action="Index">Editor</a>
+        <a class="brand" asp-controller="Home" asp-action="Index">MARK PORTFOLIO</a>
+        
+        <nav style="display: flex; align-items: center;">
+            <a asp-controller="Viewer" asp-action="Index">VIEWER</a>
+            
+            <!-- LOGIC: Show EDITOR and LOGOUT only if logged in -->
+            @if (User.Identity != null && User.Identity.IsAuthenticated)
+            {
+                <a asp-controller="Editor" asp-action="Index">EDITOR</a>
+                <form asp-controller="Account" asp-action="Logout" method="post" style="display:inline; margin: 0; margin-left: 1.5rem;">
+                    <button type="submit" class="link-danger" style="background:none; border:none; font-family:'Share Tech Mono', monospace; cursor:pointer; font-size: 1rem; text-transform: uppercase;">LOGOUT</button>
+                </form>
+            }
+            else
+            {
+                <!-- Show LOGIN if not logged in -->
+                <a asp-controller="Account" asp-action="Login" style="color: var(--accent-yellow); margin-left: 1.5rem; border: 1px solid var(--accent-yellow); padding: 0.3rem 0.8rem; border-radius: 4px;">LOGIN</a>
+            }
         </nav>
     </header>
-
-    @if (TempData["Ok"] is string okMsg)
-    {
-        <div class="flash ok">@okMsg</div>
-    }
-    @if (TempData["Err"] is string errMsg)
-    {
-        <div class="flash err">@errMsg</div>
-    }
-
+    
+    @if (TempData["Ok"] is string okMsg) { <div class="flash ok">@okMsg</div> }
+    @if (TempData["Err"] is string errMsg) { <div class="flash err">@errMsg</div> }
+    
     <main>@RenderBody()</main>
-
-    <footer>Built with ASP.NET Core MVC · Supabase/PostgreSQL</footer>
+    
+    <footer>MARK PORTFOLIO © 2026 · POWERED BY ASP.NET CORE & SUPABASE</footer>
 </body>
 </html>

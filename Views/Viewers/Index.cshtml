@@ -1,14 +1,26 @@
-﻿@model List<Portfolio.Models.Course>
+﻿@model List<Portfolio.Models.CourseModel>
 @{ ViewData["Title"] = "Viewer"; }
-<h1>Course Catalogue (read-only)</h1>
+
+<div style="margin-bottom: 2rem;">
+    <h1>Course Catalogue</h1>
+    <p>Explore the courses and projects built by Mark.</p>
+</div>
+
 <div class="grid">
-@foreach (var c in Model)
+@if (Model == null || !Model.Any())
 {
-  <article class="card">
-    <h3>@c.Code — @c.Title</h3>
-    <p>@c.Description</p>
-    <small>@c.Semester · @c.YearTaken</small><br />
-    <a asp-action="Course" asp-route-id="@c.CourseId">View projects</a>
-  </article>
+    <p style="color: var(--text-muted);">No courses found in the database.</p>
+}
+else
+{
+    foreach (var c in Model)
+    {
+      <article class="card">
+        <h3>@c.Code — @c.Title</h3>
+        <p>@c.Description</p>
+        <small style="color: var(--accent-yellow);">@c.Semester · @c.YearTaken</small><br /><br />
+        <a asp-action="Course" asp-route-id="@c.CourseId" style="font-weight: 600;">VIEW PROJECTS →</a>
+      </article>
+    }
 }
 </div>

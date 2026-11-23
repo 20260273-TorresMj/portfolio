@@ -1,9 +1,9 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
-namespace portfolio.Views.Editor
+namespace portfolio.Views.Account
 {
-    public class CourseFormModel : PageModel
+    public class LoginModel : PageModel
     {
         public void OnGet()
         {

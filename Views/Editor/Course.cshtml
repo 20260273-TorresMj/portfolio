@@ -1,0 +1,42 @@
+﻿@model Portfolio.Models.ViewModels.CourseFormVm
+@{
+    ViewData["Title"] = Model.CourseId == 0 ? "New Course" : "Edit Course";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<div style="max-width: 680px;">
+    <form asp-action="Course" method="post" class="form">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="CourseId" />
+
+        <div asp-validation-summary="All" class="errors"></div>
+
+        <label>Course Code</label>
+        <input asp-for="Code" placeholder="e.g. DBMS1" />
+        <span asp-validation-for="Code" class="err"></span>
+
+        <label>Course Title</label>
+        <input asp-for="Title" placeholder="e.g. Database Management Systems" />
+        <span asp-validation-for="Title" class="err"></span>
+
+        <label>Description</label>
+        <textarea asp-for="Description" rows="3"></textarea>
+
+        <label>Semester</label>
+        <input asp-for="Semester" placeholder="e.g. 1st Semester" />
+
+        <label>Year Taken</label>
+        <input asp-for="YearTaken" type="number" />
+        <span asp-validation-for="YearTaken" class="err"></span>
+
+        <div style="margin-top: 1.5rem; display: flex; gap: 1rem;">
+            <button type="submit" class="btn">SAVE COURSE</button>
+            <a asp-action="Index" class="btn" style="background: transparent; border: 1px solid var(--border-color); color: var(--text-main);">CANCEL</a>
+        </div>
+    </form>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.20.0/jquery.validate.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/4.0.0/jquery.validate.unobtrusive.min.js"></script>

@@ -1,19 +1,46 @@
-﻿@model Portfolio.Models.Course
+﻿@model Portfolio.Models.CourseModel
 @{ ViewData["Title"] = Model.Code; }
-<h1>@Model.Code — @Model.Title</h1>
-<p>@Model.Description</p>
-<p><small>@Model.Semester · @Model.YearTaken</small></p>
 
-@if (!Model.Projects.Any()) { <p><em>No projects yet.</em></p> }
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+    <div>
+        <h1>@Model.Code — @Model.Title</h1>
+        <p>@Model.Description</p>
+        <p><small style="color: var(--accent-yellow);">@Model.Semester · @Model.YearTaken</small></p>
+    </div>
+    
+    @if (User.Identity != null && User.Identity.IsAuthenticated)
+    {
+        <a asp-controller="Editor" asp-action="Project" asp-route-courseId="@Model.CourseId" class="btn">+ ADD PROJECT</a>
+    }
+</div>
+
+@if (!Model.Projects.Any()) { <p style="color: var(--text-muted);">No projects yet.</p> }
 else {
 <div class="grid">
 @foreach (var p in Model.Projects)
 {
-  <article class="card">
-    <h3>@p.Title</h3>
-    <p>@p.Description</p>
-    <a asp-action="Project" asp-route-id="@p.ProjectId">View project →</a>
+  <article class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+    <div>
+        <h3>@p.Title</h3>
+        <p>@p.Description</p>
+    </div>
+    <div style="margin-top: 1.5rem; border-top: 1px solid #333; padding-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
+        <a asp-action="Project" asp-route-id="@p.ProjectId" style="font-weight: 600;">VIEW DETAILS →</a>
+        
+        @if (User.Identity != null && User.Identity.IsAuthenticated)
+        {
+            <div style="display: flex; gap: 0.5rem;">
+                <a asp-controller="Editor" asp-action="Project" asp-route-id="@p.ProjectId" style="color: var(--text-main); text-decoration: underline;">Edit</a>
+                <form asp-controller="Editor" asp-action="ProjectDelete" method="post" style="display:inline; margin: 0;" onsubmit="return confirm('Delete this project?');">
+                    <input type="hidden" name="id" value="@p.ProjectId" />
+                    <button type="submit" class="link-danger" style="font-size: 1rem;">Delete</button>
+                </form>
+            </div>
+        }
+    </div>
   </article>
 }
 </div>
 }
+<br />
+<a asp-controller="Home" asp-action="Index" class="btn" style="background: transparent; border: 1px solid var(--border-color); color: var(--text-main);">← BACK TO HOME</a>

@@ -1,5 +1,4 @@
 ﻿using Npgsql;
-using portfolio.Models;
 using Portfolio.Data;
 using Portfolio.Models;
 using Portfolio.Models.ViewModels;
@@ -11,18 +10,18 @@ public class CourseRepository : ICourseRepository
     private readonly Db _db;
     public CourseRepository(Db db) => _db = db;
 
-    public async Task<List<Course>> GetAllAsync()
+    public async Task<List<CourseModel>> GetAllAsync()
     {
         const string sql = """
             SELECT course_id, code, title, description, semester, year_taken
             FROM portfolio.course ORDER BY year_taken DESC, code;
             """;
-        var list = new List<Course>();
+        var list = new List<CourseModel>();
         await using var conn = _db.Open();
         await using var cmd = new NpgsqlCommand(sql, conn);
         await using var r = await cmd.ExecuteReaderAsync();
         while (await r.ReadAsync())
-            list.Add(new Course
+            list.Add(new CourseModel
             {
                 CourseId = r.GetInt32(0),
                 Code = r.GetString(1),
@@ -34,7 +33,7 @@ public class CourseRepository : ICourseRepository
         return list;
     }
 
-    public async Task<Course?> GetByIdAsync(int id)
+    public async Task<CourseModel?> GetByIdAsync(int id)
     {
         const string sql = """
             SELECT course_id, code, title, description, semester, year_taken
@@ -45,7 +44,7 @@ public class CourseRepository : ICourseRepository
         cmd.Parameters.AddWithValue("id", id);
         await using var r = await cmd.ExecuteReaderAsync();
         if (!await r.ReadAsync()) return null;
-        return new Course
+        return new CourseModel
         {
             CourseId = r.GetInt32(0),
             Code = r.GetString(1),
