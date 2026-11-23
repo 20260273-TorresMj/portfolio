@@ -1,0 +1,27 @@
+﻿@model List<Portfolio.Models.Course>
+@{ ViewData["Title"] = "Editor"; }
+<h1>Editor</h1>
+<p><a class="btn" asp-action="Course">+ Add course</a></p>
+@if (TempData["Msg"] is string m) { <div class="flash">@m</div> }
+
+<table>
+<thead><tr><th>Code</th><th>Title</th><th>Semester</th><th>Year</th><th>Actions</th></tr></thead>
+<tbody>
+@foreach (var c in Model)
+{
+  <tr>
+    <td>@c.Code</td><td>@c.Title</td><td>@c.Semester</td><td>@c.YearTaken</td>
+    <td>
+      <a asp-action="Course" asp-route-id="@c.CourseId">Edit</a> ·
+      <a asp-controller="Viewer" asp-action="Course" asp-route-id="@c.CourseId">View</a> ·
+      <a asp-action="Project" asp-route-courseId="@c.CourseId">+ Project</a> ·
+      <form asp-action="CourseDelete" method="post" style="display:inline"
+            onsubmit="return confirm('Delete this course?');">
+        <input type="hidden" name="id" value="@c.CourseId" />
+        <button type="submit" class="link-danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+}
+</tbody>
+</table>

@@ -1,0 +1,19 @@
+﻿@model List<Portfolio.Models.Course>
+@{ ViewData["Title"] = "Home"; }
+<section class="hero">
+  <h1>My Learning Portfolio</h1>
+  <p>Courses and projects from my BSIT journey.</p>
+  <a class="btn" asp-controller="Viewer" asp-action="Index">Browse the portfolio →</a>
+</section>
+<h2>Courses</h2>
+<div class="grid">
+@foreach (var c in Model)
+{
+  <article class="card">
+    <h3>@c.Code — @c.Title</h3>
+    <p>@c.Description</p>
+    <small>@c.Semester · @c.YearTaken</small><br />
+    <a asp-controller="Viewer" asp-action="Course" asp-route-id="@c.CourseId">View projects</a>
+  </article>
+}
+</div>

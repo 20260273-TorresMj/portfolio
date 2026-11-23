@@ -1,0 +1,28 @@
+﻿@model Portfolio.Models.Project
+@{
+    ViewData["Title"] = Model.Title;
+    var videoId = System.Text.RegularExpressions.Regex.Match(
+        Model.VideoUrl ?? "",
+        @"(?:v=|youtu\.be/|shorts/)([A-Za-z0-9_\-]{11})").Groups[1].Value;
+}
+<h1>@Model.Title <small>(@Model.CourseCode)</small></h1>
+<p>@Model.Description</p>
+
+@if (!string.IsNullOrWhiteSpace(videoId))
+{
+  <h3>Video</h3>
+  <iframe width="560" height="315"
+          src="https://www.youtube.com/embed/@videoId"
+          title="Project demo" allowfullscreen></iframe>
+}
+
+<h3>Images</h3>
+<div class="gallery">
+@foreach (var img in Model.Images)
+{
+  <figure>
+    <img src="@img.ImageUrl" alt="@img.Caption" />
+    <figcaption>@img.Caption</figcaption>
+  </figure>
+}
+</div>

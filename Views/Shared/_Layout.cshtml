@@ -1,0 +1,31 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — Portfolio</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" asp-controller="Home" asp-action="Index">📁 My Portfolio</a>
+        <nav>
+            <a asp-controller="Viewer" asp-action="Index">Viewer</a>
+            <a asp-controller="Editor" asp-action="Index">Editor</a>
+        </nav>
+    </header>
+
+    @if (TempData["Ok"] is string okMsg)
+    {
+        <div class="flash ok">@okMsg</div>
+    }
+    @if (TempData["Err"] is string errMsg)
+    {
+        <div class="flash err">@errMsg</div>
+    }
+
+    <main>@RenderBody()</main>
+
+    <footer>Built with ASP.NET Core MVC · Supabase/PostgreSQL</footer>
+</body>
+</html>

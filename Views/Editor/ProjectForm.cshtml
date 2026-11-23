@@ -1,0 +1,36 @@
+﻿@model Portfolio.Models.ViewModels.ProjectFormVm
+@{ ViewData["Title"] = Model.ProjectId == 0 ? "New project" : "Edit project"; }
+<h1>@ViewData["Title"]</h1>
+<form asp-action="Project" method="post" class="form">
+  @Html.AntiForgeryToken()
+  <input type="hidden" asp-for="ProjectId" />
+  <div asp-validation-summary="All" class="errors"></div>
+
+  <label>Course ID</label>
+  <input asp-for="CourseId" type="number" />
+  <span asp-validation-for="CourseId" class="err"></span>
+
+  <label>Title</label>
+  <input asp-for="Title" />
+  <span asp-validation-for="Title" class="err"></span>
+
+  <label>Description</label>
+  <textarea asp-for="Description" rows="3"></textarea>
+
+  <label>YouTube video URL (optional)</label>
+  <input asp-for="VideoUrl" />
+  <span asp-validation-for="VideoUrl" class="err"></span>
+
+  <label>Image URLs — one per line</label>
+  <textarea asp-for="ImageUrls" rows="6" placeholder="https://example.com/pic1.jpg"></textarea>
+  <span asp-validation-for="ImageUrls" class="err"></span>
+
+  <button type="submit" class="btn">Save</button>
+  <a asp-action="Index">Cancel</a>
+</form>
+
+@section Scripts {
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.20.0/jquery.validate.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/4.0.0/jquery.validate.unobtrusive.min.js"></script>
+}
