@@ -1,0 +1,16 @@
+﻿@model List<Portfolio.Models.Course>
+@{
+    ViewData["Title"] = "Viewers";
+}
+<h1>Course Catalogue (read-only)</h1>
+<div class="grid">
+    @foreach (var c in Model)
+    {
+        <article class="card">
+            <h3>@c.Code — @c.Title</h3>
+            <p>@c.Description</p>
+            <small>@c.Semester · @c.YearTaken</small><br />
+            <a asp-action="Course" asp-route-id="@c.CourseId">View projects</a>
+        </article>
+    }
+</div>

@@ -5,23 +5,23 @@ using Portfolio.Models.ViewModels;
 
 namespace Portfolio.Repositories;
 
-public class CourseRepository : ICourseRepository
+public class CourseRepository
 {
     private readonly Db _db;
     public CourseRepository(Db db) => _db = db;
 
-    public async Task<List<CourseModel>> GetAllAsync()
+    public async Task<List<Course>> GetAllAsync()
     {
         const string sql = """
             SELECT course_id, code, title, description, semester, year_taken
             FROM portfolio.course ORDER BY year_taken DESC, code;
             """;
-        var list = new List<CourseModel>();
+        var list = new List<Course>();
         await using var conn = _db.Open();
         await using var cmd = new NpgsqlCommand(sql, conn);
         await using var r = await cmd.ExecuteReaderAsync();
         while (await r.ReadAsync())
-            list.Add(new CourseModel
+            list.Add(new Course
             {
                 CourseId = r.GetInt32(0),
                 Code = r.GetString(1),
@@ -33,7 +33,7 @@ public class CourseRepository : ICourseRepository
         return list;
     }
 
-    public async Task<CourseModel?> GetByIdAsync(int id)
+    public async Task<Course?> GetByIdAsync(int id)
     {
         const string sql = """
             SELECT course_id, code, title, description, semester, year_taken
@@ -44,7 +44,7 @@ public class CourseRepository : ICourseRepository
         cmd.Parameters.AddWithValue("id", id);
         await using var r = await cmd.ExecuteReaderAsync();
         if (!await r.ReadAsync()) return null;
-        return new CourseModel
+        return new Course
         {
             CourseId = r.GetInt32(0),
             Code = r.GetString(1),
@@ -92,8 +92,7 @@ public class CourseRepository : ICourseRepository
     public async Task DeleteAsync(int id)
     {
         await using var conn = _db.Open();
-        await using var cmd = new NpgsqlCommand(
-            "DELETE FROM portfolio.course WHERE course_id=@id;", conn);
+        await using var cmd = new NpgsqlCommand("DELETE FROM portfolio.course WHERE course_id=@id;", conn);
         cmd.Parameters.AddWithValue("id", id);
         await cmd.ExecuteNonQueryAsync();
     }

@@ -9,11 +9,9 @@ public class ImageFormVm
     [Required]
     public int ProjectId { get; set; }
 
-    // Regex #3 — image URL (http/https, ends with image extension)
     [Required]
-    [RegularExpression(
-        @"^https?://.+\.(png|jpe?g|gif|webp|svg)(\?.*)?$",
-        ErrorMessage = "Must be a public image URL ending in .png/.jpg/.jpeg/.gif/.webp/.svg")]
+    // LOOSENED REGEX: Just checks for http/https instead of requiring .jpg
+    [RegularExpression(@"^https?://.+", ErrorMessage = "Must be a valid http/https URL.")]
     [StringLength(500)]
     public string ImageUrl { get; set; } = "";
 

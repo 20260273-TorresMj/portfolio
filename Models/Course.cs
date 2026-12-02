@@ -1,6 +1,6 @@
 ﻿namespace Portfolio.Models;
 
-public class CourseModel
+public class Course
 {
     public int CourseId { get; set; }
     public string Code { get; set; } = "";

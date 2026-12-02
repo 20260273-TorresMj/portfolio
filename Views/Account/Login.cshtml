@@ -1,19 +1,21 @@
-﻿@{ ViewData["Title"] = "Editor Login"; }
+﻿@{
+    ViewData["Title"] = "Login";
+}
 
 <div style="display: flex; justify-content: center; align-items: center; min-height: 60vh;">
-    <form asp-action="Login" method="post" class="form" style="width: 100%; max-width: 450px; border-top: 4px solid var(--accent-yellow); text-align: center;">
-        <h2 style="color: var(--accent-yellow); margin-bottom: 2rem;">SYSTEM ACCESS</h2>
-        
+    <form asp-action="Login" method="post" class="form" style="width: 100%; max-width: 400px; text-align: center;">
+        <h2 style="color: var(--accent-yellow); margin-bottom: 2rem;">EDITOR ACCESS</h2>
+
         @if (TempData["Err"] != null)
         {
             <div class="errors" style="margin-bottom: 1rem; text-align: left;">@TempData["Err"]</div>
         }
 
-        <label style="text-align: left;">Editor Password</label>
+        <label style="text-align: left;">Password</label>
         <input type="password" name="password" required placeholder="Enter password..." style="width: 100%; text-align: center; font-size: 1.2rem;" />
-        
+
         <div style="margin-top: 2rem;">
-            <button type="submit" class="btn" style="width: 100%;">AUTHENTICATE</button>
+            <button type="submit" class="btn" style="width: 100%;">LOGIN</button>
         </div>
     </form>
 </div>

@@ -1,69 +1,25 @@
-﻿@model List<Portfolio.Models.CourseModel>
-@{ ViewData["Title"] = "Home"; }
+﻿@model List<Portfolio.Models.Course>
+@{
+    ViewData["Title"] = "Home";
+}
+
 
 <section class="hero">
-  <h1>Welcome to Mark's Portfolio</h1>
-  <p>A showcase of courses, projects, and technical milestones from my BSIT journey.</p>
+    <h1>Welcome to May Portfolio</h1>
+    <p>Courses and projects from my BSIT journey.</p>
+    <a class="btn" asp-controller="Viewer" asp-action="Index">Browse the portfolio →</a>
 </section>
 
-<!-- LOGIN / LOGOUT SECTION -->
-<div style="margin-bottom: 2rem; padding: 1rem; background: var(--bg-panel); border: 1px solid var(--border-color); border-radius: 6px; display: flex; justify-content: space-between; align-items: center;">
-    @if (User.Identity != null && User.Identity.IsAuthenticated)
-    {
-        <div style="color: var(--success); font-family: 'Share Tech Mono', monospace;">
-            [ ACCESS GRANTED: @User.Identity.Name ]
-        </div>
-        <div style="display: flex; gap: 1rem;">
-            <a asp-controller="Editor" asp-action="Course" class="btn">+ ADD NEW COURSE</a>
-            <form asp-controller="Account" asp-action="Logout" method="post" style="margin: 0;">
-                <button type="submit" class="btn" style="background: var(--danger); color: white; border: none;">LOGOUT</button>
-            </form>
-        </div>
-    }
-    else
-    {
-        <div style="color: var(--text-muted); font-family: 'Share Tech Mono', monospace;">
-            [ VIEWER MODE ]
-        </div>
-        <form asp-controller="Account" asp-action="Login" method="post" style="display: flex; gap: 1rem; margin: 0;">
-            <input type="password" name="password" placeholder="Enter Editor Password" required style="padding: 0.5rem; border: 1px solid var(--border-color); background: #000; color: white; border-radius: 4px;" />
-            <button type="submit" class="btn">LOGIN</button>
-        </form>
-    }
-</div>
 
 <h2>Courses</h2>
 <div class="grid">
-@if (!Model.Any())
-{
-    <p style="color: var(--text-muted);">No courses found in the database.</p>
-}
-else
-{
-    foreach (var c in Model)
+    @foreach (var c in Model)
     {
-      <article class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
-        <div>
+        <article class="card">
             <h3>@c.Code — @c.Title</h3>
             <p>@c.Description</p>
-            <small style="color: var(--accent-yellow);">@c.Semester · @c.YearTaken</small>
-        </div>
-        
-        <div style="margin-top: 1.5rem; border-top: 1px solid #333; padding-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
-            <a asp-controller="Viewer" asp-action="Course" asp-route-id="@c.CourseId" style="font-weight: 600;">VIEW PROJECTS →</a>
-            
-            @if (User.Identity != null && User.Identity.IsAuthenticated)
-            {
-                <div style="display: flex; gap: 0.5rem;">
-                    <a asp-controller="Editor" asp-action="Course" asp-route-id="@c.CourseId" style="color: var(--text-main); text-decoration: underline;">Edit</a>
-                    <form asp-controller="Editor" asp-action="CourseDelete" method="post" style="display:inline; margin: 0;" onsubmit="return confirm('Delete this course?');">
-                        <input type="hidden" name="id" value="@c.CourseId" />
-                        <button type="submit" class="link-danger" style="font-size: 1rem;">Delete</button>
-                    </form>
-                </div>
-            }
-        </div>
-      </article>
+            <small>@c.Semester · @c.YearTaken</small>
+            <a asp-controller="Viewer" asp-action="Course" asp-route-id="@c.CourseId">View projects →</a>
+        </article>
     }
-}
 </div>

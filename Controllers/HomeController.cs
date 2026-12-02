@@ -5,10 +5,18 @@ namespace Portfolio.Controllers;
 
 public class HomeController : Controller
 {
-    private readonly ICourseRepository _courses;
-    public HomeController(ICourseRepository courses) => _courses = courses;
+    private readonly CourseRepository _courses;
 
-    public async Task<IActionResult> Index() => View(await _courses.GetAllAsync());
+    public HomeController(CourseRepository courses)
+    {
+        _courses = courses;
+    }
+
+    public async Task<IActionResult> Index()
+    {
+        var courses = await _courses.GetAllAsync();
+        return View(courses);
+    }
 
     public IActionResult Error() => View();
 

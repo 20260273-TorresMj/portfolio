@@ -1,0 +1,31 @@
+﻿@model Portfolio.Models.Course
+@{
+    ViewData["Title"] = Model.Code;
+}Course.cshtml
+
+<div style="margin-bottom: 2rem;">
+    <h1>@Model.Code — @Model.Title</h1>
+    <p>@Model.Description</p>
+    <p><small style="color: var(--accent-yellow);">@Model.Semester · @Model.YearTaken</small></p>
+</div>
+
+@if (Model.Projects == null || !Model.Projects.Any())
+{
+    <p style="color: var(--text-muted);">No projects yet.</p>
+}
+else
+{
+    <div class="grid">
+        @foreach (var p in Model.Projects)
+        {
+            <article class="card">
+                <h3>@p.Title</h3>
+                <p>@p.Description</p>
+                <br />
+                <a asp-action="Project" asp-route-id="@p.ProjectId">VIEW PROJECT DETAILS →</a>
+            </article>
+        }
+    </div>
+}
+<br />
+<a asp-controller="Viewer" asp-action="Index" class="btn" style="background: transparent; border: 1px solid var(--border-color); color: var(--text-main);">← BACK TO COURSES</a>

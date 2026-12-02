@@ -5,7 +5,7 @@ using Portfolio.Models.ViewModels;
 
 namespace Portfolio.Repositories;
 
-public class ProjectImageRepository : IProjectImageRepository
+public class ProjectImageRepository
 {
     private readonly Db _db;
     public ProjectImageRepository(Db db) => _db = db;
@@ -37,10 +37,7 @@ public class ProjectImageRepository : IProjectImageRepository
 
     public async Task<ProjectImage?> GetByIdAsync(int id)
     {
-        const string sql = """
-            SELECT image_id, project_id, image_url, caption, sort_order
-            FROM portfolio.project_image WHERE image_id=@id;
-            """;
+        const string sql = "SELECT image_id, project_id, image_url, caption, sort_order FROM portfolio.project_image WHERE image_id=@id;";
         await using var conn = _db.Open();
         await using var cmd = new NpgsqlCommand(sql, conn);
         cmd.Parameters.AddWithValue("id", id);
@@ -58,11 +55,12 @@ public class ProjectImageRepository : IProjectImageRepository
 
     public async Task CreateAsync(ImageFormVm vm)
     {
-        await using var conn = _db.Open();
-        await using var cmd = new NpgsqlCommand("""
+        const string sql = """
             INSERT INTO portfolio.project_image (project_id, image_url, caption, sort_order)
             VALUES (@p, @u, @c, @s);
-            """, conn);
+            """;
+        await using var conn = _db.Open();
+        await using var cmd = new NpgsqlCommand(sql, conn);
         cmd.Parameters.AddWithValue("p", vm.ProjectId);
         cmd.Parameters.AddWithValue("u", vm.ImageUrl.Trim());
         cmd.Parameters.AddWithValue("c", (object?)vm.Caption ?? DBNull.Value);
@@ -72,12 +70,13 @@ public class ProjectImageRepository : IProjectImageRepository
 
     public async Task UpdateAsync(ImageFormVm vm)
     {
-        await using var conn = _db.Open();
-        await using var cmd = new NpgsqlCommand("""
+        const string sql = """
             UPDATE portfolio.project_image
             SET image_url=@u, caption=@c, sort_order=@s
             WHERE image_id=@id;
-            """, conn);
+            """;
+        await using var conn = _db.Open();
+        await using var cmd = new NpgsqlCommand(sql, conn);
         cmd.Parameters.AddWithValue("id", vm.ImageId);
         cmd.Parameters.AddWithValue("u", vm.ImageUrl.Trim());
         cmd.Parameters.AddWithValue("c", (object?)vm.Caption ?? DBNull.Value);
@@ -88,8 +87,7 @@ public class ProjectImageRepository : IProjectImageRepository
     public async Task DeleteAsync(int id)
     {
         await using var conn = _db.Open();
-        await using var cmd = new NpgsqlCommand(
-            "DELETE FROM portfolio.project_image WHERE image_id=@id;", conn);
+        await using var cmd = new NpgsqlCommand("DELETE FROM portfolio.project_image WHERE image_id=@id;", conn);
         cmd.Parameters.AddWithValue("id", id);
         await cmd.ExecuteNonQueryAsync();
     }
